@@ -8,9 +8,12 @@ export async function GET() {
     let p = await Portfolio.findOne({});
     if (!p) p = await Portfolio.create({});
     return NextResponse.json(p);
-  } catch (e) {
-    console.error(e);
-    return NextResponse.json({ error: 'Failed' }, { status: 500 });
+  } catch (e: any) {
+    console.error('[portfolio GET]', e?.message || e);
+    return NextResponse.json(
+      { error: 'Failed to fetch portfolio', detail: e?.message || 'Unknown error' },
+      { status: 500 }
+    );
   }
 }
 
@@ -22,8 +25,11 @@ export async function PUT(req: NextRequest) {
     if (!p) p = await Portfolio.create(body);
     else { Object.assign(p, body); await p.save(); }
     return NextResponse.json(p);
-  } catch (e) {
-    console.error(e);
-    return NextResponse.json({ error: 'Failed' }, { status: 500 });
+  } catch (e: any) {
+    console.error('[portfolio PUT]', e?.message || e);
+    return NextResponse.json(
+      { error: 'Failed to update portfolio', detail: e?.message || 'Unknown error' },
+      { status: 500 }
+    );
   }
 }
